@@ -1,0 +1,175 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
+\usepackage[hidelinks]{hyperref}
+\setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
+\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
+\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Tr}{Tr}\newcommand{\HH}{\mathcal H}\newcommand{\FS}{F_{\mathrm S}}
+\newcommand{\Fsep}{F_{\mathrm{sep}}}\newcommand{\Ovl}{\mathcal O}
+\hypersetup{pdftitle={The Chernoff exponent of quantum SWAP transport},pdfauthor={Zirun Nie},pdflang={en}}
+\begin{document}
+\begin{center}
+{\fontsize{19bp}{23bp}\selectfont\bfseries The Chernoff exponent of quantum SWAP transport\par}
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\end{center}
+\noindent\textbf{Abstract.}
+The largest expectation of the swap operator among states with given marginals is the SWAP fidelity. We determine its exponential rate on tensor powers. With arbitrary couplings or only separable couplings, the $n$th root converges to the quantum Chernoff coefficient. This holds for any two density operators on a separable Hilbert space, including singular and noncommuting states. A one-copy estimate bounds both optimizations between the classical overlap of the Nussbaum--Szkoła distributions and the quantum Chernoff coefficient. The lower witness pairs principal vectors of the two spectral projections at each common threshold. The upper estimate combines a Schmidt-decomposition inequality with Lieb concavity. For fixed finite-dimensional marginals the ratio between the two optima is $O(\sqrt n)$ whenever the supports are not orthogonal. We also obtain the exponent for subcouplings with exponentially unequal marginal weights.
+
+\section{A transport question with a testing exponent}
+Two laboratories are supplied with systems whose local density operators are prescribed. They may correlate the systems and measure the swap $S(u\otimes v)=v\otimes u$. How large an expectation can they arrange? How much does entanglement help if each laboratory receives $n$ copies of its prescribed state?
+
+For states $\rho,\sigma$ on a common complex Hilbert space $\HH$, let $\Gamma(\rho,\sigma)$ be the positive trace-class operators on $\HH\otimes\HH$ with first marginal $\rho$ and second marginal $\sigma$. Write
+\[
+ \FS(\rho,\sigma)=\sup_{\omega\in\Gamma(\rho,\sigma)}\Tr S\omega,\qquad
+ \Fsep(\rho,\sigma)=\sup_{\substack{\omega\in\Gamma(\rho,\sigma)\\
+                         \omega\ {\rm separable}}}\Tr S\omega .
+\]
+Separable states are the trace-norm closed convex hull of pure product states. The first optimization is precisely the SWAP fidelity of Friedland, Eckstein, Cole and Życzkowski \cite{fecz}: the transport cost for the antisymmetric projection $(I-S)/2$ is $(1-\FS)/2$. Miller \cite{miller} studied metricity for the separable cost. For $n$ copies, separability here refers to the cut between the two laboratories, each carrying $\HH^{\otimes n}$. Correlations among different copies within a laboratory are allowed.
+
+\begin{theorem}\label{main}
+Let $\rho,\sigma$ be density operators on a separable Hilbert space. Define
+\[
+ C(\rho,\sigma)=\inf_{0<t<1}\Tr\rho^t\sigma^{1-t}.
+\]
+Then both limits exist and
+\[
+ \lim_{n\to\infty}\Fsep(\rho^{\otimes n},\sigma^{\otimes n})^{1/n}
+ =\lim_{n\to\infty}\FS(\rho^{\otimes n},\sigma^{\otimes n})^{1/n}
+ =C(\rho,\sigma).
+\]
+For fixed finite-dimensional marginals with nonorthogonal supports there is $c>0$ such that, for every $n\ge1$,
+\[
+ \frac{c}{\sqrt n}\,C(\rho,\sigma)^n
+ \ \le\ \Fsep(\rho^{\otimes n},\sigma^{\otimes n})
+ \ \le\ \FS(\rho^{\otimes n},\sigma^{\otimes n})
+ \ \le\ C(\rho,\sigma)^n .
+\]
+For orthogonal supports both fidelities vanish for every $n$.
+\end{theorem}
+
+In finite dimensions $-\log C(\rho,\sigma)$ is the optimal symmetric hypothesis-testing error exponent \cite{ansv,ns}. Testing minimizes an error over measurements on one laboratory's system. SWAP transport optimizes a linear observable on two systems over their joint preparations. The connection comes from the same pair of classical distributions. We explicitly realize their common mass as part of a separable coupling.
+
+\section{Two bounds for one copy}
+For positive trace-class $A,B$ put $Q_t(A,B)=\Tr A^tB^{1-t}$ for $0<t<1$; Hölder's inequality makes this finite. Define their spectral overlap by
+\begin{equation}\label{layer}
+ \Ovl(A,B)=\int_0^\infty \Tr\bigl(\mathbf1_{[r,\infty)}(A)
+                                   \mathbf1_{[r,\infty)}(B)\bigr)\,dr .
+\end{equation}
+The spectral projections have finite rank at $r>0$. In eigenbases $Au_i=a_i u_i$, $Bv_j=b_jv_j$, with $\theta_{ij}=|\langle u_i,v_j\rangle|^2$,
+\begin{equation}\label{spectral}
+ \Ovl(A,B)=\sum_{i,j}\min(a_i,b_j)\theta_{ij},
+ \qquad Q_t(A,B)=\sum_{i,j}a_i^t b_j^{1-t}\theta_{ij}.
+\end{equation}
+Include kernels when completing the eigenbases. The first formula follows by integrating nonnegative indicators, so it also holds in infinite dimension.
+
+A subcoupling has first and second marginals at most $A$ and $B$ in positive operator order. Denote the suprema of the swap expectation over positive subcouplings and separable positive subcouplings by $M(A,B)$ and $M_{\rm sep}(A,B)$. The positive separable cone is the closure of finite sums of positive multiples of pure product states.
+
+\begin{theorem}\label{bounds}
+On any separable Hilbert space and for $0<t<1$,
+\[
+ \Ovl(A,B)\ \le\ M_{\rm sep}(A,B)\ \le\ M(A,B)\ \le\ Q_t(A,B).
+\]
+If $\Tr A=\Tr B$, both subcoupling suprema equal their counterparts with exact marginals. In particular the inequalities hold for the two fidelities of states.
+\end{theorem}
+
+\begin{proof}[A separable witness for the lower bound]
+Fix $r>0$, and write $P=\mathbf1_{[r,\infty)}(A)$, $Q=\mathbf1_{[r,\infty)}(B)$. Put $m=\min(\operatorname{rank}P,\operatorname{rank}Q)$. There are orthonormal families $p_1,\ldots,p_m$ in $P\HH$ and $q_1,\ldots,q_m$ in $Q\HH$ such that
+\[
+ \sum_{k=1}^m|\langle p_k,q_k\rangle|^2=\Tr PQ .
+\]
+Indeed, take singular-vector bases for the matrix of inner products between orthonormal bases of the two spaces. Its squared Hilbert--Schmidt norm is $\Tr PQ$. Set
+\[
+ W_r=\sum_{k=1}^m|p_k\otimes q_k\rangle\langle p_k\otimes q_k|.
+\]
+Its marginals are bounded above by $P,Q$ and its swap expectation is exactly $\Tr PQ$. The projections are constant on intervals between consecutive positive eigenvalues of $A$ and $B$, with the only possible accumulation at zero. Choose the same vectors throughout each interval. The integral $W=\int_0^\infty W_r\,dr$ is a countable sum of positive separable operators converging in trace norm, since $\int\Tr W_r\,dr\le\Tr A$. Integrating each marginal gives the bounds $A$ and $B$ by spectral calculus, and $\Tr SW=\Ovl(A,B)$.
+
+If the prescribed traces are equal, every positive subcoupling leaves positive residual marginals $R,T$ with the same trace $m_0$. For $m_0>0$ add $R\otimes T/m_0$, a separable positive operator with these residual marginals and swap expectation $\Tr RT/m_0\ge0$. A zero residual trace already gives equality of the marginals. Thus the two optimizations may each be taken over exact couplings.
+\end{proof}
+
+\begin{proof}[The upper bound for an entangled witness]
+First take a normalized vector $\psi=\sum_i\sqrt{\lambda_i}\,u_i\otimes v_i$ in Schmidt form. Its reductions $R,T$ have eigenvalues $\lambda_i$ in the two displayed orthonormal families. Set $V_{ij}=\langle u_i,v_j\rangle$. Then
+\[
+ \langle\psi,S\psi\rangle
+ \ \le\sum_{i,j}\sqrt{\lambda_i\lambda_j}\,|V_{ij}|\,|V_{ji}|
+ \ \le\sum_{i,j}\lambda_i^t\lambda_j^{1-t}|V_{ij}|^2
+ =Q_t(R,T).
+\]
+For the middle inequality apply $2ab\le a^2+b^2$ with $a=\lambda_i^{t/2}\lambda_j^{(1-t)/2}|V_{ij}|$ and $b=\lambda_j^{t/2}\lambda_i^{(1-t)/2}|V_{ji}|$, and interchange the indices in the second sum. Applied to finite partial sums, this argument also bounds the absolute series in infinite dimension. Joint homogeneity gives the same estimate for unnormalized pure operators.
+
+Lieb's joint concavity theorem \cite{lieb} and homogeneity imply
+\[
+ \sum_l Q_t(R_l,T_l)\le Q_t\Bigl(\sum_l R_l,\sum_l T_l\Bigr)
+\]
+for finite sums of finite matrices. The expression is increasing in each input: the powers involved are operator monotone and the trace of a product of positive operators is nonnegative. To use the inequality for finitely many trace-class pairs, truncate each input in its own eigenbasis to finite rank. On their common finite-dimensional span apply the matrix inequality and use monotonicity to bound the right side by its full value. The individual left sides converge by the nonnegative series in \eqref{spectral}. Finally decompose any positive subcoupling into its countably many weighted pure eigenvectors. Each finite partial sum has marginals bounded by $A,B$, so its swap expectation is at most $Q_t(A,B)$. Trace-norm convergence of the partial sums completes the argument.
+\end{proof}
+
+\section{Tensor powers and classical overlap}
+Introduce nonnegative masses on pairs of eigenvector indices by
+\[
+ p_{ij}=a_i\theta_{ij},\qquad q_{ij}=b_j\theta_{ij}.
+\]
+For states these are the Nussbaum--Szkoła distributions \cite{ns,ansv}. Although constructed using bases, their overlap and power sums in \eqref{spectral} are intrinsic. In tensor-product eigenbases the masses are product masses, including in the presence of degenerate eigenvalues. Hence
+\begin{equation}\label{overlap-products}
+ \Ovl(A^{\otimes n},B^{\otimes n})
+ =\sum_{z_1,\ldots,z_n}\min\Bigl(\prod_{i=1}^n p_{z_i},\prod_{i=1}^n q_{z_i}\Bigr).
+\end{equation}
+
+\begin{lemma}\label{class}
+Let $p,q$ be finite-mass sequences on a countable alphabet and let $L_n$ be the right side of \eqref{overlap-products}. Then
+\[
+ \lim_n L_n^{1/n}=\inf_{0<t<1}\sum_z p_z^t q_z^{1-t}=:C .
+\]
+On a finite alphabet with $C>0$ there exists $c(p,q)>0$ such that $L_n\ge c(p,q)C^n/\sqrt n$ for all $n\ge1$.
+\end{lemma}
+\begin{proof}
+Remove the indices outside the common positive support $I$. They contribute zero to every expression for $0<t<1$. If $I$ is empty the result is immediate. On $I$ use the continuous endpoint extensions $Q(t)=\sum_{z\in I}p_z^t q_z^{1-t}$ for $0\le t\le1$. The sum converges uniformly since $p_z^tq_z^{1-t}\le p_z+q_z$. The upper bound $L_n\le Q(t)^n$ follows termwise from $\min(u,v)\le u^tv^{1-t}$.
+
+First suppose $I$ is finite. Choose a minimizer $t_*$, give $z$ probability $w_z=p_z^{t_*}q_z^{1-t_*}/C$, and let $X(z)=\log(p_z/q_z)$. Writing $S_n=X_1+\cdots+X_n$ for independent observations of law $w$ gives the exact identity
+\[
+ L_n=C^n\,\mathbb E_w\min\{e^{(1-t_*)S_n},\,e^{-t_* S_n}\}.
+\]
+At an interior minimizer $\mathbb E_w X=(\log Q)'(t_*)=0$. If the variance $v$ is positive, the Berry--Esseen inequality bounds the uniform normal approximation error of $S_n/\sqrt{nv}$ by $D/\sqrt n$ for a constant $D$ (the alphabet is finite). Choose a fixed $K$ with $2K/\sqrt{2\pi v}>2D+1$. The standard normal mass of $[-K/\sqrt{nv},K/\sqrt{nv}]$ is asymptotic to $2K/\sqrt{2\pi nv}$. Thus $\mathbb P_w(|S_n|\le K)\ge c_1/\sqrt n$ for large $n$, with the same estimate for a closed interval by the distribution-function bounds. On it the minimum is at least $e^{-K}$. Zero variance and zero mean give $S_n=0$.
+
+At a minimizing left endpoint the mean is nonnegative and the minimum is one on $S_n\ge0$. For positive mean this event has probability tending to one. For zero mean and positive variance the central limit theorem gives a positive lower bound, and for zero variance the conclusion is immediate. The right endpoint uses the nonpositive mean and $S_n\le0$. Positivity for each of the finitely many remaining $n$ allows a single constant.
+
+Finally exhaust a countably infinite $I$ by nonempty finite subsets $J$. Restricting the overlap sum to $J^n$ gives $\liminf L_n^{1/n}\ge\min_{0\le t\le1}\sum_{z\in J}p_z^tq_z^{1-t}$. The uniform tail bound $\sum_{z\notin J}(p_z+q_z)\to0$ makes these minima tend to $C$. This proves the countable-alphabet limit without moment assumptions.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For each fixed $t$, the trace $Q_t$ is multiplicative under tensor products. Taking the infimum in Theorem~\ref{bounds} therefore gives the upper bound $C(\rho,\sigma)^n$. The lower endpoint is the product overlap in Lemma~\ref{class}. Exact-marginal completion applies for every $n$. Equations \eqref{spectral} and \eqref{overlap-products} identify both exponential rates, and the finite-alphabet estimate gives the second assertion. If the supports are orthogonal then every term of \eqref{spectral} is zero for $0<t<1$.
+\end{proof}
+
+\begin{corollary}\label{weighted}
+For real $\alpha,\beta$ prescribe marginal bounds $A_n=e^{-n\alpha}\rho^{\otimes n}$ and $B_n=e^{-n\beta}\sigma^{\otimes n}$. Both $M(A_n,B_n)^{1/n}$ and $M_{\rm sep}(A_n,B_n)^{1/n}$ converge to
+\[
+ \inf_{0<t<1}e^{-t\alpha-(1-t)\beta}\Tr\rho^t\sigma^{1-t}.
+\]
+\end{corollary}
+\begin{proof}
+Use $A=e^{-\alpha}\rho$ and $B=e^{-\beta}\sigma$ in Theorem~\ref{bounds} and \eqref{overlap-products}. Lemma~\ref{class} is stated for finite masses and so applies directly. Exact marginal constraints would be incompatible when the two prescribed traces differ.
+\end{proof}
+
+\section{An entanglement advantage that disappears in the exponent}
+The one-copy distinction is visible even for two diagonal qubits. Put $\rho=\operatorname{diag}(p,1-p)$ and $\sigma=\operatorname{diag}(1-p,p)$ with $1/2<p<1$. Write $b=2\sqrt{p(1-p)}$. The minimum of $Q_t$ is $b$, attained by symmetry and convexity at $t=1/2$. The pure coupling $\sqrt p\,|01\rangle+\sqrt{1-p}\,|10\rangle$ has swap expectation $b$, hence $\FS=b$. Its tensor powers attain the upper bound $b^n$ for every $n$.
+
+For the one-copy separable value write a pure qubit as $(I+u\cdot\boldsymbol\sigma)/2$ with real unit Bloch vector $u$ and Pauli matrices $\boldsymbol\sigma$. On a pure product the expectation is $(1+u\cdot v)/2$. A separable coupling is a mixture of these products whose means are $a=(0,0,2p-1)$ and $-a$. Cauchy--Schwarz for the centered vectors gives
+\[
+ \mathbb E(u\cdot v)\le-|a|^2+
+ \sqrt{\mathbb E|u-a|^2\,\mathbb E|v+a|^2}=1-2|a|^2 .
+\]
+Take a random sign $\varepsilon=\pm1$ with equal probabilities and the two vectors $u=(\varepsilon b,0,2p-1)$, $v=(\varepsilon b,0,1-2p)$. They attain the bound, proving $\Fsep=b^2<b$. At $p=9/10$ the single-copy separable value is $9/25$. Already on two copies the commuting spectral overlap is $2(1-p)=1/5$, strictly larger than $(9/25)^2$. Correlating copies on each side therefore improves the separable preparation. Theorem~\ref{main} fixes its eventual rate at $b$.
+
+For arbitrary nonorthogonal finite-dimensional marginals the logarithm of the entanglement advantage $\log(\FS/\Fsep)$ on $n$ copies is at most $\tfrac12\log n+O_{\rho,\sigma}(1)$. Thus single-copy optimization and its tensor-power exponent record different features of the coupling problem.
+
+\noindent\textbf{Acknowledgment.} This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an OpenAI system, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
+\begin{thebibliography}{9}
+\bibitem{fecz} S.~Friedland, M.~Eckstein, S.~Cole and K.~Życzkowski, \emph{Quantum Monge--Kantorovich problem and transport distance between density matrices}, Phys.\ Rev.\ Lett.\ \textbf{129} (2022), 110402. \href{https://doi.org/10.1103/PhysRevLett.129.110402}{Journal article}.
+\bibitem{miller} T.~Miller, \emph{Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost}, preprint (2026). \href{https://arxiv.org/abs/2609.03769}{arXiv:2609.03769}.
+\bibitem{lieb} E.~H.~Lieb, \emph{Convex trace functions and the Wigner--Yanase--Dyson conjecture}, Adv.\ Math.\ \textbf{11} (1973), 267--288. \href{https://doi.org/10.1016/0001-8708(73)90011-X}{Journal article}.
+\bibitem{ns} M.~Nussbaum and A.~Szkoła, \emph{The Chernoff lower bound for symmetric quantum hypothesis testing}, Ann.\ Statist.\ \textbf{37} (2009), 1040--1057. \href{https://pi.math.cornell.edu/~nussbaum/papers/09-1.pdf}{Authors' version}.
+\bibitem{ansv} K.~M.~R.~Audenaert, M.~Nussbaum, A.~Szkoła and F.~Verstraete, \emph{Asymptotic error rates in quantum hypothesis testing}, Comm.\ Math.\ Phys.\ \textbf{279} (2008), 251--283. \href{https://doi.org/10.1007/s00220-008-0417-5}{Journal article}.
+\end{thebibliography}
+\end{document}
