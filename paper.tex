@@ -13,10 +13,10 @@
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The Chernoff exponent of quantum SWAP transport\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026
+\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026, version 1.1
 \end{center}
 \noindent\textbf{Abstract.}
-The largest expectation of the swap operator among states with given marginals is the SWAP fidelity. We determine its exponential rate on tensor powers. With arbitrary couplings or only separable couplings, the $n$th root converges to the quantum Chernoff coefficient. This holds for any two density operators on a separable Hilbert space, including singular and noncommuting states. A one-copy estimate bounds both optimizations between the classical overlap of the Nussbaum--Szkoła distributions and the quantum Chernoff coefficient. The lower witness pairs principal vectors of the two spectral projections at each common threshold. The upper estimate combines a Schmidt-decomposition inequality with Lieb concavity. For fixed finite-dimensional marginals the ratio between the two optima is $O(\sqrt n)$ whenever the supports are not orthogonal. We also obtain the exponent for subcouplings with exponentially unequal marginal weights.
+The largest expectation of the swap operator among states with given marginals is the SWAP fidelity. With arbitrary or only separable couplings, its $n$th root on tensor powers converges to the quantum Chernoff coefficient for any two density operators on a separable Hilbert space. A coupling of principal vectors realizes the classical overlap of the Nussbaum--Szkoła distributions, and a Schmidt inequality combined with Lieb concavity bounds the other side. For fixed nonorthogonal finite-dimensional states the entanglement advantage is $O(\sqrt n)$. This order is sharp already for two diagonal qubits. We give the exact separable value at every tensor power and both parity-dependent limiting constants. More generally a harmonic-mean bound characterizes which commuting pairs attain it. A weighted exponent covers subcouplings with unequal marginal traces.
 
 \section{A transport question with a testing exponent}
 Two laboratories are supplied with systems whose local density operators are prescribed. They may correlate the systems and measure the swap $S(u\otimes v)=v\otimes u$. How large an expectation can they arrange? How much does entanglement help if each laboratory receives $n$ copies of its prescribed state?
@@ -162,7 +162,52 @@ For the one-copy separable value write a pure qubit as $(I+u\cdot\boldsymbol\sig
 \]
 Take a random sign $\varepsilon=\pm1$ with equal probabilities and the two vectors $u=(\varepsilon b,0,2p-1)$, $v=(\varepsilon b,0,1-2p)$. They attain the bound, proving $\Fsep=b^2<b$. At $p=9/10$ the single-copy separable value is $9/25$. Already on two copies the commuting spectral overlap is $2(1-p)=1/5$, strictly larger than $(9/25)^2$. Correlating copies on each side therefore improves the separable preparation. Theorem~\ref{main} fixes its eventual rate at $b$.
 
-For arbitrary nonorthogonal finite-dimensional marginals the logarithm of the entanglement advantage $\log(\FS/\Fsep)$ on $n$ copies is at most $\tfrac12\log n+O_{\rho,\sigma}(1)$. Thus single-copy optimization and its tensor-power exponent record different features of the coupling problem.
+\section{The sharp order of the entanglement advantage}
+For a finite measurement $(E_i)$, let $a_i=\Tr(\rho E_i)$ and $b_i=\Tr(\sigma E_i)$ denote its outcome laws. Define
+\[
+ H(a,b)=\sum_{i:a_i+b_i>0}\frac{2a_i b_i}{a_i+b_i}.
+\]
+\begin{proposition}\label{harmonic}
+Every measurement gives $\Fsep(\rho,\sigma)\le H(a,b)$. Suppose $\rho,\sigma$ are diagonal in the measurement basis, with strictly positive finite probability vectors $a,b$. Partition the indices by their unordered likelihood-ratio pairs $\{a_i/b_i,b_i/a_i\}$. Equality holds exactly when $\sum_{i\in B}a_i=\sum_{i\in B}b_i$ for each class $B$.
+\end{proposition}
+\begin{proof}
+On a pure product $u\otimes v$ let $x,y$ be the outcome laws. Inserting $\sum E_i=I$ into the inner product gives $|\langle u,v\rangle|\le\sum_i\sqrt{x_i y_i}$ by Cauchy--Schwarz on $E_i^{1/2}u,E_i^{1/2}v$. A second Cauchy--Schwarz inequality gives
+\[
+ \left(\sum_i\sqrt{x_i y_i}\right)^2
+ \le \left(\sum_i\frac{x_i+y_i}{2}\right)
+       \left(\sum_{x_i+y_i>0}\frac{2x_i y_i}{x_i+y_i}\right)=H(x,y).
+\]
+The harmonic summand is $(x+y)/2-(x-y)^2/[2(x+y)]$ and hence jointly concave, with its continuous value zero at the origin. Averaging pure products and taking closures gives the bound.
+
+In finite dimensions an optimal separable ensemble exists and may be taken finite. Equality in the harmonic concavity estimate forces $(x_i-y_i)/(x_i+y_i)$ to equal $(a_i-b_i)/(a_i+b_i)$ whenever $x_i+y_i>0$ in an active term, by equality in the quadratic-over-linear inequality. Equality in the second Cauchy--Schwarz step forces $\sqrt{x_i y_i}/(x_i+y_i)$ to be constant over that term's active coordinates. The function $\sqrt r/(1+r)$ takes the same value exactly on reciprocal pairs of positive ratios. Each term therefore lives in a single class $B$ and assigns total probability one to it from both marginals. Averaging gives the balance asserted.
+
+Conversely, let $w_B$ be the common mass of a balanced class $B$. On that class prepare unit vectors with amplitudes $\varepsilon_i\sqrt{a_i/w_B}$ and $\varepsilon_i\sqrt{b_i/w_B}$, using the same independent random signs $\varepsilon_i$ on both sides. The signs remove off-diagonal entries from the two average marginals and leave each product's swap expectation unchanged. All ratios in the class are reciprocal or equal, so the displayed inequality is exact. Mixing the classes with weights $w_B$ gives $H(a,b)$.
+\end{proof}
+
+\begin{theorem}\label{sharp}
+For the diagonal qubits of the preceding section let $b=2\sqrt{p(1-p)}$ and $L=\log(p/(1-p))>0$. At every $n\ge1$,
+\[
+ \FS(\rho^{\otimes n},\sigma^{\otimes n})=b^n,\qquad
+ \Fsep(\rho^{\otimes n},\sigma^{\otimes n})
+ = b^n\,2^{-n}\sum_{k=0}^n {n\choose k}\,
+    \frac{1}{\cosh(L(k-n/2))}.
+\]
+For $j=0,1$, as $n\to\infty$ through $n\equiv j\pmod 2$,
+\[
+ \frac{\sqrt n\,\Fsep(\rho^{\otimes n},\sigma^{\otimes n})}{b^n}
+ \longrightarrow
+ \sqrt{\frac{2}{\pi}}\sum_{m\in\mathbb Z+j/2}\frac1{\cosh(Lm)}.
+\]
+Consequently the ratio of the two optima has order $\sqrt n$ for this fixed pair of states.
+\end{theorem}
+\begin{proof}
+Complementing every bit of a binary string exchanges its two probabilities. This involution balances every reciprocal-ratio class in Proposition~\ref{harmonic}. On a string with $k$ occurrences of the first symbol the two probabilities are $p^k(1-p)^{n-k}$ and $p^{n-k}(1-p)^k$. Their harmonic mean is $(b/2)^n/\cosh(L(k-n/2))$, proving the finite formula. The unrestricted optimum was attained by the tensor power of the pure coupling above.
+
+For fixed $m$ on the parity lattice, Stirling's formula gives
+$\sqrt n\,2^{-n}{n\choose n/2+m}\to\sqrt{2/\pi}$. The centered binomial mass is largest at an integer nearest $n/2$, so the scaled masses are uniformly bounded, taking the coefficient as zero outside its range. The weights $1/\cosh(Lm)$ are summable on both lattices. Dominated convergence gives the positive, finite limits.
+\end{proof}
+
+For this example $\log(\FS/\Fsep)=\tfrac12\log n+O_p(1)$. The coefficient of $\log n$ thus agrees with the universal upper estimate in Theorem~\ref{main}.
 
 \noindent\textbf{Acknowledgment.} This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an OpenAI system, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
 \begin{thebibliography}{9}
