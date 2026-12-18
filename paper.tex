@@ -1,19 +1,26 @@
 \documentclass[12pt,a4paper]{article}
-\usepackage[hmargin=26mm,top=23mm,bottom=24mm]{geometry}
+\usepackage[hmargin=27mm,top=23mm,bottom=25mm]{geometry}
 \usepackage{amsmath,amssymb,amsthm,fontspec,unicode-math,microtype}
 \usepackage[hidelinks]{hyperref}
 \setmainfont{Times New Roman}\setmathfont{texgyretermes-math.otf}
-\setlength{\parskip}{6bp}\setlength{\parindent}{1.15em}\setlength{\emergencystretch}{2em}
-\raggedbottom\widowpenalty=6500\clubpenalty=6500\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
+\setlength{\emergencystretch}{2em}
 \newtheorem{theorem}{Theorem}\newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}\newtheorem{proposition}[theorem]{Proposition}
 \DeclareMathOperator{\Tr}{Tr}\newcommand{\HH}{\mathcal H}\newcommand{\FS}{F_{\mathrm S}}
 \newcommand{\Fsep}{F_{\mathrm{sep}}}\newcommand{\Ovl}{\mathcal O}
 \hypersetup{pdftitle={The Chernoff exponent of quantum SWAP transport},pdfauthor={Zirun Nie},pdflang={en}}
+\setlength{\parskip}{6bp}
+\setlength{\parindent}{1.15em}
+\raggedbottom
+\widowpenalty=6500
+\clubpenalty=6500
+\AtBeginDocument{\fontsize{12bp}{19bp}\selectfont}
 \begin{document}
 \begin{center}
 {\fontsize{19bp}{23bp}\selectfont\bfseries The Chernoff exponent of quantum SWAP transport\par}
-\vspace{6pt}{\large Zirun Nie\par}{\small Qiuzhen College, Tsinghua University\par}\vspace{3pt}6 December 2026, version 1.1
+\vspace{6pt}{\large Zirun Nie\par}
+{\small Qiuzhen College, Tsinghua University\par}
+\vspace{3pt}Version 1.1, 6 December 2026
 \end{center}
 \noindent\textbf{Abstract.}
 The largest expectation of the swap operator among states with given marginals is the SWAP fidelity. With arbitrary or only separable couplings, its $n$th root on tensor powers converges to the quantum Chernoff coefficient for any two density operators on a separable Hilbert space. A coupling of principal vectors realizes the classical overlap of the Nussbaum--Szkoła distributions, and a Schmidt inequality combined with Lieb concavity bounds the other side. For fixed nonorthogonal finite-dimensional states the entanglement advantage is $O(\sqrt n)$. This order is sharp already for two diagonal qubits. We give the exact separable value at every tensor power and both parity-dependent limiting constants. More generally a harmonic-mean bound characterizes which commuting pairs attain it. A weighted exponent covers subcouplings with unequal marginal traces.
@@ -155,7 +162,7 @@ Use $A=e^{-\alpha}\rho$ and $B=e^{-\beta}\sigma$ in Theorem~\ref{bounds} and \eq
 \section{An entanglement advantage that disappears in the exponent}
 The one-copy distinction is visible even for two diagonal qubits. Put $\rho=\operatorname{diag}(p,1-p)$ and $\sigma=\operatorname{diag}(1-p,p)$ with $1/2<p<1$. Write $b=2\sqrt{p(1-p)}$. The minimum of $Q_t$ is $b$, attained by symmetry and convexity at $t=1/2$. The pure coupling $\sqrt p\,|01\rangle+\sqrt{1-p}\,|10\rangle$ has swap expectation $b$, hence $\FS=b$. Its tensor powers attain the upper bound $b^n$ for every $n$.
 
-For the one-copy separable value write a pure qubit as $(I+u\cdot\boldsymbol\sigma)/2$ with real unit Bloch vector $u$ and Pauli matrices $\boldsymbol\sigma$. On a pure product the expectation is $(1+u\cdot v)/2$. A separable coupling is a mixture of these products whose means are $a=(0,0,2p-1)$ and $-a$. Cauchy--Schwarz for the centered vectors gives
+For the one-copy separable value write a pure qubit as $(I+u\cdot\symbf\sigma)/2$ with real unit Bloch vector $u$ and Pauli matrices $\symbf\sigma$. On a pure product the expectation is $(1+u\cdot v)/2$. A separable coupling is a mixture of these products whose means are $a=(0,0,2p-1)$ and $-a$. Cauchy--Schwarz for the centered vectors gives
 \[
  \mathbb E(u\cdot v)\le-|a|^2+
  \sqrt{\mathbb E|u-a|^2\,\mathbb E|v+a|^2}=1-2|a|^2 .
@@ -209,7 +216,8 @@ $\sqrt n\,2^{-n}{n\choose n/2+m}\to\sqrt{2/\pi}$. The centered binomial mass is 
 
 For this example $\log(\FS/\Fsep)=\tfrac12\log n+O_p(1)$. The coefficient of $\log n$ thus agrees with the universal upper estimate in Theorem~\ref{main}.
 
-\noindent\textbf{Acknowledgment.} This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an OpenAI system, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
+\section*{Acknowledgment}
+This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an OpenAI system, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
 \begin{thebibliography}{9}
 \bibitem{fecz} S.~Friedland, M.~Eckstein, S.~Cole and K.~Życzkowski, \emph{Quantum Monge--Kantorovich problem and transport distance between density matrices}, Phys.\ Rev.\ Lett.\ \textbf{129} (2022), 110402. \href{https://doi.org/10.1103/PhysRevLett.129.110402}{Journal article}.
 \bibitem{miller} T.~Miller, \emph{Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost}, preprint (2026). \href{https://arxiv.org/abs/2609.03769}{arXiv:2609.03769}.
