@@ -25,7 +25,7 @@
 \noindent\textbf{Abstract.}
 The largest expectation of the swap operator among states with given marginals is the SWAP fidelity. With arbitrary or only separable couplings, its $n$th root on tensor powers converges to the quantum Chernoff coefficient for any two density operators on a separable Hilbert space. A coupling of principal vectors realizes the classical overlap of the Nussbaum--Szkoła distributions, and a Schmidt inequality combined with Lieb concavity bounds the other side. For fixed nonorthogonal finite-dimensional states the entanglement advantage is $O(\sqrt n)$. This order is sharp already for two diagonal qubits. We give the exact separable value at every tensor power and both parity-dependent limiting constants. More generally a harmonic-mean bound characterizes which commuting pairs attain it. A weighted exponent covers subcouplings with unequal marginal traces.
 
-\section{A transport question with a testing exponent}
+\section{SWAP transport and the testing exponent}
 Two laboratories are supplied with systems whose local density operators are prescribed. They may correlate the systems and measure the swap $S(u\otimes v)=v\otimes u$. How large an expectation can they arrange? How much does entanglement help if each laboratory receives $n$ copies of its prescribed state?
 
 For states $\rho,\sigma$ on a common complex Hilbert space $\HH$, let $\Gamma(\rho,\sigma)$ be the positive trace-class operators on $\HH\otimes\HH$ with first marginal $\rho$ and second marginal $\sigma$. Write
@@ -159,7 +159,7 @@ For real $\alpha,\beta$ prescribe marginal bounds $A_n=e^{-n\alpha}\rho^{\otimes
 Use $A=e^{-\alpha}\rho$ and $B=e^{-\beta}\sigma$ in Theorem~\ref{bounds} and \eqref{overlap-products}. Lemma~\ref{class} is stated for finite masses and so applies directly. Exact marginal constraints would be incompatible when the two prescribed traces differ.
 \end{proof}
 
-\section{An entanglement advantage that disappears in the exponent}
+\section{Entanglement and equality of asymptotic exponents}
 The one-copy distinction is visible even for two diagonal qubits. Put $\rho=\operatorname{diag}(p,1-p)$ and $\sigma=\operatorname{diag}(1-p,p)$ with $1/2<p<1$. Write $b=2\sqrt{p(1-p)}$. The minimum of $Q_t$ is $b$, attained by symmetry and convexity at $t=1/2$. The pure coupling $\sqrt p\,|01\rangle+\sqrt{1-p}\,|10\rangle$ has swap expectation $b$, hence $\FS=b$. Its tensor powers attain the upper bound $b^n$ for every $n$.
 
 For the one-copy separable value write a pure qubit as $(I+u\cdot\symbf\sigma)/2$ with real unit Bloch vector $u$ and Pauli matrices $\symbf\sigma$. On a pure product the expectation is $(1+u\cdot v)/2$. A separable coupling is a mixture of these products whose means are $a=(0,0,2p-1)$ and $-a$. Cauchy--Schwarz for the centered vectors gives
@@ -217,7 +217,8 @@ $\sqrt n\,2^{-n}{n\choose n/2+m}\to\sqrt{2/\pi}$. The centered binomial mass is 
 For this example $\log(\FS/\Fsep)=\tfrac12\log n+O_p(1)$. The coefficient of $\log n$ thus agrees with the universal upper estimate in Theorem~\ref{main}.
 
 \section*{Acknowledgment}
-This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an OpenAI system, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
+This paper is part of my investigation of mathematical questions arising from quantum transport. Astra, an AI assistant from OpenAI, developed the spectral-projection coupling and the proofs and assisted in writing the manuscript.
+
 \begin{thebibliography}{9}
 \bibitem{fecz} S.~Friedland, M.~Eckstein, S.~Cole and K.~Życzkowski, \emph{Quantum Monge--Kantorovich problem and transport distance between density matrices}, Phys.\ Rev.\ Lett.\ \textbf{129} (2022), 110402. \href{https://doi.org/10.1103/PhysRevLett.129.110402}{Journal article}.
 \bibitem{miller} T.~Miller, \emph{Metricity of separable quantum optimal transport with the Hilbert--Schmidt cost}, preprint (2026). \href{https://arxiv.org/abs/2609.03769}{arXiv:2609.03769}.
